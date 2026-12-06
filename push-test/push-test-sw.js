@@ -1,0 +1,1 @@
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{}e.waitUntil(self.registration.showNotification(d.title||'자원현황 테스트',{body:d.body||'웹 푸시 수신 성공',tag:'push-test',data:{url:'./'}}))});self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow(new URL('./',self.registration.scope).href))});
